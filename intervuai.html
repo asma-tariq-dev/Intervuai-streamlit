@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IntervuAI – Practice. Analyze. Improve. Get Hired.</title>
+<style>
+:root{--bg:#070912;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--tx:#eef1fb;--mu:#8e97b4;--a:#7c8cff;--b:#38e0c4;--w:#ff7ab6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 0,rgba(124,140,255,.22),transparent),radial-gradient(500px 400px at 90% 20%,rgba(56,224,196,.14),transparent),radial-gradient(500px 400px at 50% 100%,rgba(255,122,182,.1),transparent);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(-30px) scale(1.05)}}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.logo{font:700 20px "Space Grotesk",sans-serif}.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));margin-right:8px;box-shadow:0 0 14px var(--b)}
+.btn{border:0;border-radius:12px;padding:12px 20px;font:600 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,#6572ff,#2fc7b0);cursor:pointer;box-shadow:0 8px 30px rgba(101,114,255,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.g{background:var(--card);box-shadow:none;border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(14px)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:40px 0}
+.hero h1{font-size:clamp(36px,6vw,64px)}.hero p{color:var(--mu);max-width:46ch}
+.tag{font-size:19px;color:var(--b);margin:14px 0 24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:30px 0}
+.stat{font:700 34px "Space Grotesk"}.mu{color:var(--mu)}
+label{display:block;font-size:14px;color:var(--mu);margin:14px 0 6px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px;font:inherit}
+select option{background:#14172a}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-width:70px;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mu);font:inherit;cursor:pointer}
+.seg button.on{background:rgba(124,140,255,.2);border-color:var(--a);color:#fff}
+/* avatar */
+.av{position:relative;width:230px;height:230px;margin:0 auto;display:grid;place-items:center}
+.av .halo{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--a),var(--b),var(--w),var(--a));filter:blur(22px);opacity:.35;animation:spin 8s linear infinite}
+.av.speaking .halo{opacity:.85;animation-duration:2.5s}.av.listening .halo{opacity:.6;background:conic-gradient(var(--b),#16a085,var(--b))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face{position:relative;width:170px;height:170px;border-radius:50%;background:linear-gradient(160deg,#1b2040,#0d1022);border:1px solid var(--line);animation:breathe 4s ease-in-out infinite;display:grid;place-items:center}
+@keyframes breathe{50%{transform:scale(1.035)}}
+.eyes{display:flex;gap:34px;margin-top:-14px;transition:transform .6s}
+.eye{width:22px;height:22px;border-radius:50%;background:var(--b);box-shadow:0 0 14px var(--b);animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.av.thinking .eyes{animation:look 1.8s infinite}@keyframes look{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+.mouth{position:absolute;bottom:38px;display:flex;gap:4px;align-items:center;height:30px}
+.mouth b{width:5px;height:4px;border-radius:3px;background:var(--a)}
+.av.speaking .mouth b{animation:wave .5s ease-in-out infinite alternate}
+.mouth b:nth-child(2n){animation-delay:.12s!important}.mouth b:nth-child(3n){animation-delay:.25s!important}
+@keyframes wave{to{height:26px}}
+.stt{text-align:center;color:var(--mu);font-size:14px;margin-top:10px;min-height:22px}
+/* interview */
+.room{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.timer{font:700 24px "Space Grotesk";font-variant-numeric:tabular-nums;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.timer.low{color:var(--w);border-color:var(--w)}
+.log{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:15px}
+.msg small{display:block;color:var(--mu);font-size:11px;margin-bottom:2px}
+.msg.ai{background:rgba(124,140,255,.14);border:1px solid rgba(124,140,255,.3);align-self:flex-start}
+.msg.me{background:rgba(56,224,196,.1);border:1px solid rgba(56,224,196,.3);align-self:flex-end}
+.mic{width:56px;height:56px;border-radius:50%;border:0;background:var(--a);color:#fff;font-size:22px;cursor:pointer;flex:none}
+.mic.on{background:var(--w);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,182,.6)}100%{box-shadow:0 0 0 22px transparent}}
+.row{display:flex;gap:10px;align-items:flex-end;margin-top:12px}
+/* report */
+.rep-top{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.ring{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--b) calc(var(--p)*1%),rgba(255,255,255,.08) 0)}
+.ring div{width:140px;height:140px;border-radius:50%;background:#0c1020;display:grid;place-items:center;font:700 44px "Space Grotesk"}
+.meter{margin:10px 0}.meter span{display:flex;justify-content:space-between;font-size:14px}
+.meter i{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}
+.meter i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1s}
+.verdict{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(56,224,196,.15);border:1px solid var(--b);color:var(--b);font-weight:700}
+.q{border-top:1px solid var(--line);padding:12px 0}.q p{margin:4px 0;color:var(--mu);font-size:14px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(124,140,255,.18);font-size:13px;margin:2px}
+.hide{display:none!important}
+@media(max-width:760px){.hero,.room,.rep-top{grid-template-columns:1fr}.ring{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body::before{display:none}.noprint{display:none!important}body{background:#0c1020}}
+.face{width:156px;height:132px;border-radius:36px;background:linear-gradient(160deg,#2b3360,#10142b);border:2px solid rgba(124,140,255,.55);box-shadow:inset 0 0 24px rgba(124,140,255,.18)}
+.face::before{content:"";position:absolute;top:24px;left:14px;right:14px;height:52px;border-radius:26px;background:#04060d;border:1px solid var(--line)}
+.face::after{content:"";position:absolute;top:-28px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--w);box-shadow:0 0 12px var(--w),0 14px 0 -4px var(--a)}
+.av.speaking .face::after{animation:ant .5s infinite alternate}@keyframes ant{to{transform:scale(1.5)}}
+.eyes{position:relative;z-index:1;margin-top:-34px;gap:30px}.eye{width:28px;height:16px;border-radius:8px}
+.mouth{bottom:20px;z-index:1}.mouth b{background:var(--b);width:6px}
+.fb{margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(255,122,182,.4);background:rgba(255,122,182,.08);font-size:14px}.fb p{margin:6px 0}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head><body>
+<div class="wrap">
+<nav class="noprint"><div class="logo"><i></i>IntervuAI</div><button class="btn g" id="navstart">Start interview</button></nav>
+
+<section id="v-land">
+ <div class="hero">
+  <div><h1>Practice real interviews with AI</h1>
+   <div class="tag">Practice. Analyze. Improve. Get hired.</div>
+   <p>An interviewer that speaks, listens, remembers your answers and pushes back on the weak ones. Runs entirely in your browser, with no sign-up.</p>
+   <p style="margin-top:22px"><button class="btn" id="hs">Start interview</button> <a href="#how" class="btn g" style="text-decoration:none;display:inline-block">How it works</a></p></div>
+  <div><div class="av" id="av0"><div class="halo"></div><div class="face"><div class="eyes"><div class="eye"></div><div class="eye"></div></div><div class="mouth"><b></b><b></b><b></b><b></b><b></b></div></div></div></div>
+ </div>
+ <div class="grid3" id="how">
+  <div class="card"><h3>Voice interview</h3><p class="mu">The interviewer speaks each question. You answer out loud and watch your transcript appear live.</p></div>
+  <div class="card"><h3>Resume analysis</h3><p class="mu">Paste your resume. Skills and tools you list shape the questions you get.</p></div>
+  <div class="card"><h3>Real-time scoring</h3><p class="mu">Every answer is scored for fluency, filler words, depth and STAR structure.</p></div>
+  <div class="card"><h3>Roadmap</h3><p class="mu">Your weakest areas become a week-by-week plan.</p></div>
+  <div class="card"><h3>Printable report</h3><p class="mu">Scores, question-by-question feedback and a final verdict you can save as PDF.</p></div>
+ </div>
+ <div class="grid3"><div class="card"><div class="stat">6</div><span class="mu">scored dimensions per answer</span></div><div class="card"><div class="stat">15–60 min</div><span class="mu">session lengths</span></div><div class="card"><div class="stat">0</div><span class="mu">accounts or fees</span></div></div>
+ <p class="mu" style="text-align:center">© IntervuAI. Built for practice, not for pretend.</p>
+</section>
+
+<section id="v-setup" class="hide">
+ <div class="card" style="max-width:640px;margin:20px auto">
+  <h2>Set up your interview</h2>
+  <label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Ayesha Khan">
+  <label for="email">Email (optional)</label><input id="email" type="email" placeholder="you@example.com">
+  <label for="role">Target role</label>
+  <select id="role"><option>Software Engineer</option><option>AI Engineer</option><option>Frontend</option><option>Backend</option><option>ML Engineer</option><option>Data Scientist</option><option>Product Manager</option><option>Custom</option></select>
+  <input id="custom" class="hide" placeholder="Your role" style="margin-top:8px">
+  <label for="resume">Resume text (paste it here)</label><textarea id="resume" rows="5" placeholder="Projects, skills, education, experience…"></textarea>
+  <label for="key">Groq API key (enables openai/gpt-oss-120b feedback)</label><input id="key" type="password" placeholder="gsk_..." autocomplete="off"><p class="mu" style="font-size:13px;margin:6px 0 0">Optional. Without a key, built-in rule-based scoring is used. The key stays in your browser.</p>
+  <label>Duration</label><div class="seg" id="dur"><button data-v="15" class="on">15 min</button><button data-v="30">30 min</button><button data-v="60">60 min</button></div>
+  <label>Difficulty</label><div class="seg" id="diff"><button data-v="Easy">Easy</button><button data-v="Medium" class="on">Medium</button><button data-v="Hard">Hard</button></div>
+  <p style="margin-top:22px"><button class="btn" id="go">Start interview</button></p>
+ </div>
+</section>
+
+<section id="v-room" class="hide">
+ <div class="bar"><div><b id="who"></b> <span class="mu" id="meta"></span></div><div class="timer" id="timer" role="timer">00:00</div><button class="btn g" id="end">End interview</button></div>
+ <div class="room">
+  <div class="card"><div class="av" id="av"><div class="halo"></div><div class="face"><div class="eyes"><div class="eye"></div><div class="eye"></div></div><div class="mouth"><b></b><b></b><b></b><b></b><b></b></div></div></div>
+   <div class="stt" id="stt" aria-live="polite">Connecting…</div>
+   <div class="row"><textarea id="ans" rows="3" placeholder="Speak with the mic, or type your answer here"></textarea><button class="mic" id="mic" aria-label="Toggle microphone">🎙</button></div>
+   <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="vsub">Stop mic and submit voice answer</button><button class="btn" id="send">Submit answer</button></p><p class="mu" id="llmst" style="font-size:13px;margin:6px 0 0"></p></div>
+  <div class="card"><h3 style="margin-bottom:10px">Live transcript</h3><div class="log" id="log" aria-live="polite"></div><div id="fb" class="fb hide"></div></div>
+ </div>
+</section>
+
+<section id="v-rep" class="hide"></section>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const S={dur:15,diff:"Medium",log:[],ev:[],qs:[],i:0,fu:false,left:0,tm:null,listening:false,rec:null,asked:new Set()};
+const show=id=>{["land","setup","room","rep"].forEach(v=>$("#v-"+v).classList.toggle("hide",v!==id));window.scrollTo(0,0)};
+["#navstart","#hs"].forEach(s=>$(s).onclick=()=>show("setup"));
+$("#role").onchange=e=>$("#custom").classList.toggle("hide",e.target.value!=="Custom");
+[["#dur","dur"],["#diff","diff"]].forEach(([s,k])=>$(s).onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$(s).children].forEach(c=>c.classList.remove("on"));b.classList.add("on");S[k]=k==="dur"?+b.dataset.v:b.dataset.v});
+
+const TECH=["python","java","javascript","typescript","react","next.js","node","sql","docker","aws","kubernetes","tensorflow","pytorch","fastapi","machine learning","git","c++","django","mongodb"];
+const ROLEQ={
+ "Software Engineer":["How would you design a URL shortener that handles a million requests a day?","Walk me through how you debug a production bug you can’t reproduce locally."],
+ "AI Engineer":["How would you evaluate whether an LLM feature is actually working in production?","Explain how you would reduce hallucinations in a retrieval-based assistant."],
+ "Frontend":["How do you keep a large React app fast as it grows?","Explain how you would make a complex form accessible."],
+ "Backend":["How would you make an API safe to retry without creating duplicate records?","How do you decide between SQL and NoSQL for a new service?"],
+ "ML Engineer":["Your model’s accuracy drops after deployment. How do you investigate?","How do you choose between a simple model and a complex one?"],
+ "Data Scientist":["How would you test whether a new feature really improved retention?","Explain overfitting to a non-technical manager."],
+ "Product Manager":["How would you prioritise three features when engineering can only ship one this quarter?","Tell me how you would measure the success of a new onboarding flow."],
+ "Custom":["What is the hardest technical or domain problem you have solved in this field?","How do you stay current in your field?"]};
+function plan(){
+ const role=S.role,t=S.tech;const q=[`Hi ${S.name.split(" ")[0]}, I’m your interviewer today for the ${role} role. To start, tell me about yourself and why this role.`];
+ q.push(t.length?`I see ${t.slice(0,3).join(", ")} on your resume. Pick one project where you used them and walk me through your exact contribution.`:"Tell me about the project you’re proudest of and exactly what you personally built.");
+ q.push(...ROLEQ[ROLEQ[role]?role:"Custom"]);
+ q.push("Tell me about a time you disagreed with a teammate. What was the situation, what did you do, and what was the result?");
+ q.push("Imagine your deadline is tomorrow and a critical bug appears tonight. What do you do, step by step?");
+ q.push("Describe a time you led or guided others, even without a title.");
+ if(S.diff==="Hard")q.push("What is the biggest technical mistake you have made, and what would you change today?");
+ if(S.diff==="Easy")q.splice(3,1);
+ q.push("Last question: what is one weakness you are actively working on, and how?");
+ return q}
+
+/* speech */
+function setAv(st){["av","av0"].forEach(i=>{const e=$("#"+i);e.className="av "+st})}
+function speak(text,cb){
+ setAv("speaking");$("#stt").textContent="Interviewer is speaking…";
+ if(!("speechSynthesis" in window)){setTimeout(()=>{done()},Math.min(4000,text.length*45));return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.97;
+ const v=speechSynthesis.getVoices().find(v=>/en/i.test(v.lang)&&/Google|Natural|Samantha|Daniel/i.test(v.name));if(v)u.voice=v;
+ u.onend=done;u.onerror=done;speechSynthesis.speak(u);
+ function done(){if(S.over)return;setAv("listening");$("#stt").textContent="Your turn. Tap the mic or type.";cb&&cb()}}
+function add(who,text){const t=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});S.log.push({who,text,t});
+ const d=document.createElement("div");d.className="msg "+(who==="ai"?"ai":"me");const s=document.createElement("small");s.textContent=(who==="ai"?"Interviewer":S.name)+" · "+t;const p=document.createElement("div");p.textContent=text;d.append(s,p);$("#log").append(d);$("#log").scrollTop=1e9}
+function setupRec(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("#mic").classList.add("hide");return}
+ const r=new R();r.continuous=true;r.interimResults=true;r.lang="en-US";let base="";
+ r.onresult=e=>{let t="";for(const x of e.results)t+=x[0].transcript+" ";$("#ans").value=(base+" "+t).trim()};
+ r.onend=()=>{if(S.listening)try{r.start()}catch(_){}};r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){S.listening=false;$("#mic").classList.remove("on");$("#stt").textContent="Microphone blocked. Allow it in the address bar, then tap the mic again."}};S.rec=r;S.base=()=>base=$("#ans").value}
+function mic(on){if(!S.rec)return;S.listening=on;$("#mic").classList.toggle("on",on);
+ if(on){speechSynthesis.cancel();S.base();try{S.rec.start()}catch(_){};setAv("listening");$("#stt").textContent="Listening…"}else try{S.rec.stop()}catch(_){}}
+$("#mic").onclick=()=>mic(!S.listening);
+
+/* analysis */
+const FILL=/\b(um+|uh+|like|you know|basically|actually|kind of|sort of|i guess)\b/gi,HEDGE=/\b(maybe|i think|probably|not sure|perhaps)\b/gi;
+const clamp=n=>Math.max(5,Math.min(100,Math.round(n)));
+function analyse(text,q){
+ const w=text.trim().split(/\s+/).filter(Boolean),n=w.length,sent=Math.max(1,(text.match(/[.!?]/g)||[]).length);
+ const fill=(text.match(FILL)||[]).length,hedge=(text.match(HEDGE)||[]).length,nums=(text.match(/\d+%?/g)||[]).length;
+ const star={S:/\b(situation|when i|at the time|during|project)\b/i,T:/\b(task|goal|responsible|needed to|my role)\b/i,A:/\b(i (built|wrote|led|designed|decided|implemented|fixed|created|organi[sz]ed)|my approach)\b/i,R:/\b(result|resulted|improved|reduced|increased|saved|learned|outcome|%)\b/i};
+ const st=Object.values(star).filter(r=>r.test(text)).length;
+ const depth=(text.match(/\b(because|trade-?off|however|therefore|for example|complexity|scale|latency|metric|test|edge case|alternative)\b/gi)||[]).length;
+ const tech=S.tech.filter(t=>text.toLowerCase().includes(t)).length;
+ const lenScore=n<15?20:n<40?50:n<=170?90:70;
+ const fluency=clamp(100-fill*7-hedge*3-(n/sent>35?15:0));
+ const comm=clamp(lenScore*.5+fluency*.5);
+ const technical=clamp(25+depth*13+tech*8+nums*6+(n>50?10:0));
+ const behavior=clamp(20+st*20+nums*5);
+ const confidence=clamp(95-hedge*10-fill*5-(n<15?30:0));
+ return{q,text,n,fill,hedge,nums,st,depth,fluency,comm,technical,behavior,confidence}}
+function followup(a){
+ if(a.n<25)return"That was brief. Can you expand with a specific example from your own experience?";
+ if(a.nums===0&&a.depth<2&&!S.fu)return"Can you put numbers on that? What was the measurable impact, and what trade-offs did you consider?";
+ if(a.st<2&&/time|led|disagree/i.test(a.q)&&!S.fu)return"Let’s tighten that. What exactly was your action, and what was the final result?";
+ return null}
+
+/* flow */
+function nextQ(){
+ if(S.over)return;
+ if(S.i>=S.qs.length)return finish();
+ const q=S.qs[S.i++];S.cur=q;add("ai",q);speak(q)}
+const MODEL="openai/gpt-oss-120b";
+async function llm(sys,user){const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+S.key},body:JSON.stringify({model:MODEL,temperature:.4,response_format:{type:"json_object"},messages:[{role:"system",content:sys},{role:"user",content:user}]})});
+ if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();return JSON.parse(j.choices[0].message.content)}
+async function llmEval(e){try{$("#llmst").textContent="gpt-oss-120b is reviewing your answer…";
+ const sys=`You are a strict but fair senior ${S.role} interviewer. Evaluate ONE interview answer. Return ONLY JSON: {"communication":0-100,"technical":0-100,"behavior":0-100,"weak_topics":["specific technical topics the candidate got wrong, missed or was vague about, tied to the question asked"],"strengths":["..."],"improve":"2-3 concrete sentences on how to fix the technical gaps","study":["specific concepts or resources to study"],"better_answer":"a model answer under 90 words","followup":"one sharp follow-up question, or null if the answer was strong"}. Do not repeat these earlier questions: ${S.ev.slice(0,-1).map(x=>x.q).join(" | ")}`;
+ const j=await llm(sys,`Resume skills: ${S.tech.join(", ")||"n/a"}\nResume: ${S.resume.slice(0,1500)}\nDifficulty: ${S.diff}\nQuestion: ${e.q}\nAnswer: ${e.text}`);
+ $("#llmst").textContent="Reviewed by "+MODEL;return j}catch(x){$("#llmst").textContent="AI review failed ("+x.message+"). Using built-in scoring.";return null}}
+const TOPICS=[[/design|scale|url|api|retry|sql|nosql/i,"System design and data modelling","Practise designing out loud: clarify requirements, estimate load, sketch the data model, find bottlenecks and state trade-offs."],[/debug|bug|production/i,"Debugging method","Describe a repeatable process: reproduce, isolate, check logs and metrics, form a hypothesis, fix, add a regression test."],[/react|form|accessib|fast/i,"Frontend performance and accessibility","Review memoisation, code splitting, ARIA roles and keyboard navigation, and name one tool you would measure with."],[/llm|hallucin|retriev|evaluat|model|overfit|accuracy|retention/i,"Evaluation and experimentation","Study offline versus online evaluation, choice of metrics, baselines and failure analysis."],[/prioriti|measure|onboarding|feature/i,"Product metrics and prioritisation","Use a framework such as RICE, and define a main metric plus guardrail metrics."]];
+const tip=e=>[e.n<40?"Aim for 60-120 words.":"",e.nums===0?"Add a number (users, %, time saved).":"",e.st<3?"Name the situation, your action and the result.":"",e.fill>2?"Replace filler words with a short pause.":""].filter(Boolean).join(" ")||"Strong structure. Keep it.";
+function localFb(e){const m=TOPICS.find(t=>t[0].test(e.q)),w=[];
+ if(e.technical<60)w.push(m?m[1]:"Technical depth");if(e.nums===0)w.push("Quantifying impact");if(e.st<3&&/time|led|disagree|tell me/i.test(e.q))w.push("STAR storytelling");
+ return{weak_topics:w,improve:(e.technical<60&&m?m[2]:"Explain the why behind each choice, name one trade-off and give a concrete example.")+(e.nums===0?" Back claims with a measurable result.":""),study:m&&e.technical<60?[m[1]]:[],better_answer:tip(e)}}
+function showFb(f){const el=$("#fb");el.classList.remove("hide");el.innerHTML=`<b>Feedback on your last answer</b><p>${(f.weak_topics||[]).length?"Weak areas: "+f.weak_topics.map(w=>`<span class="pill">${esc(w)}</span>`).join(""):"No major technical gaps spotted."}</p><p class="mu">${esc(f.improve||"")}</p>`}
+$("#send").onclick=async()=>{const t=$("#ans").value.trim();if(!t||S.over||S.busy)return;S.busy=true;mic(false);
+ add("me",t);$("#ans").value="";const e=analyse(t,S.cur);S.ev.push(e);setAv("thinking");$("#stt").textContent="Analysing your answer…";
+ const ai=S.key?await llmEval(e):null;
+ if(ai){e.technical=clamp(+ai.technical||e.technical);e.behavior=clamp(+ai.behavior||e.behavior);e.comm=clamp(+ai.communication||e.comm)}
+ e.fb=ai||localFb(e);showFb(e.fb);S.busy=false;if(S.over)return;
+ const fu=ai?ai.followup:followup(e);
+ if(fu&&!S.fu){S.fu=true;S.cur=fu;add("ai",fu);speak(fu)}else{S.fu=false;nextQ()}};
+$("#vsub").onclick=()=>{mic(false);setTimeout(()=>$("#send").click(),500)};
+try{$("#key").value=localStorage.getItem("ik")||""}catch(_){}
+$("#go").onclick=()=>{
+ S.name=$("#name").value.trim()||"Candidate";S.role=$("#role").value==="Custom"?($("#custom").value.trim()||"Custom"):$("#role").value;
+ S.resume=$("#resume").value;S.key=$("#key").value.trim();try{localStorage.setItem("ik",S.key)}catch(_){}S.tech=TECH.filter(t=>S.resume.toLowerCase().includes(t));
+ S.qs=plan();S.i=0;S.log=[];S.ev=[];S.over=false;S.fu=false;$("#log").innerHTML="";
+ $("#who").textContent=S.name;$("#meta").textContent=`${S.role} · ${S.diff}`;
+ S.left=S.dur*60;show("room");setupRec();tick();clearInterval(S.tm);S.tm=setInterval(tick,1000);
+ setAv("thinking");$("#stt").textContent="Interviewer is joining…";setTimeout(nextQ,900)};
+function tick(){const m=String(Math.floor(S.left/60)).padStart(2,"0"),s=String(S.left%60).padStart(2,"0");$("#timer").textContent=m+":"+s;$("#timer").classList.toggle("low",S.left<=60);
+ if(S.left--<=0)finish()}
+$("#end").onclick=()=>finish();
+
+/* report */
+const avg=k=>S.ev.length?Math.round(S.ev.reduce((a,e)=>a+e[k],0)/S.ev.length):0;
+const meter=(l,v)=>`<div class="meter"><span>${l}<b>${v}</b></span><i><b style="width:${v}%"></b></i></div>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function finish(){
+ if(S.over)return;S.over=true;clearInterval(S.tm);mic(false);if(window.speechSynthesis)speechSynthesis.cancel();setAv("idle");
+ const comm=avg("comm"),tech=avg("technical"),beh=avg("behavior"),conf=avg("confidence"),flu=avg("fluency");
+ const overall=Math.round(comm*.35+tech*.35+beh*.3);
+ const verdict=!S.ev.length?"Needs Improvement":overall>=75?"Highly Recommended":overall>=55?"Ready":"Needs Improvement";
+ const dims=[["Technical depth",tech],["Behavioral structure",beh],["Communication",comm],["Confidence",conf]].sort((a,b)=>a[1]-b[1]);
+ const fills=S.ev.reduce((a,e)=>a+e.fill,0),words=S.ev.reduce((a,e)=>a+e.n,0);
+ const topics={},imp={};S.ev.forEach(e=>{const f=e.fb||localFb(e);(f.weak_topics||[]).forEach(w=>{topics[w]=(topics[w]||0)+1;imp[w]=imp[w]||f.improve})});
+ const tw=Object.entries(topics).sort((a,b)=>b[1]-a[1]),tops=tw.map(x=>x[0]);
+ const avgW=S.ev.length?Math.round(words/S.ev.length):0,comTips=[];
+ if(fills>S.ev.length*2)comTips.push(`You used ${fills} filler words. Pause silently instead of saying "um" or "like".`);
+ if(S.ev.length&&avgW<45)comTips.push(`Your answers averaged ${avgW} words. Aim for 60-120 with an example.`);if(avgW>170)comTips.push("Your answers ran long. Lead with the answer, then one example.");
+ comTips.push("Structure: answer first, one example, then the result.");
+ const plan=[];const weak=dims[0][0],tt=S.tech[0]||"your core stack";
+ plan.push(["Week 1",`${tops[0]?"Study "+tops[0]+" and write 3 short explanations of it.":"Rebuild fundamentals in "+tt+"."}`],["Week 2",`Drill ${tops[1]||weak.toLowerCase()}: answer 5 questions out loud, then review each recording.`],["Week 3","Rewrite your two best projects as STAR stories with real numbers."],["Week 4",`Practice ${S.role} scenario and system questions with a timer.`],["Week 5","Cut filler words: pause instead of saying “um”. Aim for under 2 per answer."],["Week 6","Run two full mock interviews on IntervuAI and compare scores."]);
+ const qs=S.ev.map((e,i)=>{const f=e.fb||localFb(e);return `<div class="q"><b>Q${i+1}. ${esc(e.q)}</b><p>${esc(e.text)}</p>
+  <span class="pill">${e.n} words</span><span class="pill">${e.fill} filler</span><span class="pill">STAR ${e.st}/4</span><span class="pill">technical ${e.technical}</span>
+  <p><b style="color:var(--w)">Technical weak areas:</b> ${(f.weak_topics||[]).length?f.weak_topics.map(w=>`<span class="pill">${esc(w)}</span>`).join(""):"none spotted"}</p>
+  <p><b style="color:var(--b)">How to improve:</b> ${esc(f.improve||"")}</p>${(f.study||[]).length?`<p><b>Study:</b> ${f.study.map(esc).join("; ")}</p>`:""}
+  <p><b style="color:var(--b)">Better answer:</b> ${esc(f.better_answer||tip(e))}</p></div>`}).join("")||"<p class='mu'>No answers were recorded, so there is nothing to score yet.</p>";
+ S.rpt={overall,verdict,comm,tech,beh,conf,flu,tw,imp,plan,comTips,qs:S.ev};
+ $("#v-rep").innerHTML=`<div class="card" style="margin:16px 0"><div class="rep-top"><div class="ring" style="--p:${overall}"><div>${overall}</div></div>
+  <div><h2>${esc(S.name)} · ${esc(S.role)}</h2><p class="mu">${new Date().toLocaleDateString(undefined,{dateStyle:"long"})} · ${S.diff} · ${S.ev.length} answers</p><span class="verdict">${verdict}</span>
+  <p class="mu">${S.ev.length?`You spoke ${words} words with ${fills} filler words. Your weakest area was ${weak.toLowerCase()} (${dims[0][1]}). Your strongest was ${dims[3][0].toLowerCase()} (${dims[3][1]}).`:"Answer at least a few questions to unlock a full report."}</p></div></div></div>
+ <div class="room"><div class="card"><h3>Scores</h3>${meter("Overall",overall)}${meter("Communication",comm)}${meter("Technical",tech)}${meter("Behavior",beh)}${meter("Fluency",flu)}${meter("Confidence",conf)}</div>
+ <div class="card"><h3>Resume signals</h3><p>${S.tech.length?S.tech.map(t=>`<span class="pill">${esc(t)}</span>`).join(""):'<span class="mu">No known tools detected. Add a skills section for sharper questions.</span>'}</p>
+ <h3 style="margin-top:16px">Learning priority</h3><p>${dims.map(d=>`<span class="pill">${d[0]}</span>`).join(" → ")}</p></div></div>
+ <div class="card" style="margin:16px 0"><h3>Technical weak areas and how to improve</h3>${tw.length?tw.map(([w,c])=>`<div class="q"><b>${esc(w)}</b> <span class="pill">${c} question${c>1?"s":""}</span><p>${esc(imp[w]||"")}</p></div>`).join(""):"<p class='mu'>No clear technical gaps were detected.</p>"}</div>
+ <div class="card" style="margin:16px 0"><h3>Communication improvements</h3>${comTips.map(x=>`<p>• ${esc(x)}</p>`).join("")}</div>
+ <div class="card" style="margin:16px 0"><h3>Question-by-question</h3>${qs}</div>
+ <div class="card"><h3>Your 6-week roadmap</h3>${plan.map(p=>`<div class="q"><b>${p[0]}</b><p>${p[1]}</p></div>`).join("")}</div>
+ <p class="noprint" style="margin:20px 0"><button class="btn" id="pdf">Download PDF report</button> <button class="btn g" onclick="print()">Print</button> <button class="btn g" id="again">Practice again</button></p>`;
+ $("#again").onclick=()=>show("setup");$("#pdf").onclick=makePdf;show("rep")}
+function makePdf(){const J=window.jspdf;if(!J){alert("The PDF library could not load. Check your internet connection and reload.");return}
+ const d=new J.jsPDF({unit:"pt",format:"a4"}),R=S.rpt,W=d.internal.pageSize.getWidth(),M=48;let y=0;
+ const cl=x=>String(x).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[^\x20-\x7E]/g," ");
+ const t=(x,size=11,bold=false,col=[40,44,60])=>{d.setFont("helvetica",bold?"bold":"normal");d.setFontSize(size);d.setTextColor(...col);
+  d.splitTextToSize(cl(x),W-2*M).forEach(l=>{if(y>790){d.addPage();y=M+10}d.text(l,M,y);y+=size*1.4});y+=3};
+ d.setFillColor(12,16,32);d.rect(0,0,W,210,"F");d.setTextColor(56,224,196);d.setFont("helvetica","bold");d.setFontSize(30);d.text("IntervuAI",M,80);
+ d.setTextColor(255,255,255);d.setFontSize(16);d.text("Interview Report",M,110);d.setFontSize(11);d.text(cl(`${S.name} | ${S.role} | ${S.diff} | ${new Date().toLocaleDateString()}`),M,135);
+ d.setFontSize(46);d.setTextColor(124,140,255);d.text(String(R.overall),M,188);d.setFontSize(14);d.setTextColor(255,255,255);d.text("/100   "+R.verdict,M+80,188);
+ y=245;t("Scores",15,true);
+ [["Communication",R.comm],["Technical",R.tech],["Behavior",R.beh],["Fluency",R.flu],["Confidence",R.conf]].forEach(([l,v])=>{d.setFont("helvetica","normal");d.setFontSize(11);d.setTextColor(40,44,60);d.text(l,M,y);d.setFillColor(225,228,240);d.rect(M+110,y-9,300,9,"F");d.setFillColor(101,114,255);d.rect(M+110,y-9,3*v,9,"F");d.text(String(v),M+420,y);y+=20});
+ y+=10;t("Technical weak areas and how to improve",15,true);
+ if(R.tw.length)R.tw.forEach(([w,c])=>{t(`${w} (${c} question${c>1?"s":""})`,11,true);t(R.imp[w]||"",10)});else t("No clear technical gaps were detected.",10);
+ y+=6;t("Communication improvements",15,true);R.comTips.forEach(x=>t("- "+x,10));
+ y+=6;t("Question-by-question",15,true);
+ R.qs.forEach((e,i)=>{const f=e.fb||localFb(e);t(`Q${i+1}. ${e.q}`,11,true);t("Your answer: "+e.text,9,false,[90,96,120]);
+  t(`Technical ${e.technical} | Communication ${e.comm} | Behavior ${e.behavior} | ${e.fill} filler words`,9);
+  t("Weak areas: "+((f.weak_topics||[]).join(", ")||"none spotted"),10);t("How to improve: "+(f.improve||""),10);t("Better answer: "+(f.better_answer||""),10);y+=4});
+ y+=6;t("6-week roadmap",15,true);R.plan.forEach(p=>{t(p[0],11,true);t(p[1],10)});
+ d.save("IntervuAI-report-"+S.name.replace(/\s+/g,"-")+".pdf")}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+</script></body></html>
