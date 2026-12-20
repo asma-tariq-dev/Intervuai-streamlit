@@ -2,9 +2,17 @@
 from __future__ import annotations
 import os, re
 from typing import TypeVar
+from dotenv import load_dotenv
 import streamlit as st
 from groq import Groq
-from pydantic import BaseModel
+from pydantic import BaseModel  
+
+load_dotenv()
+
+client = Groq(
+    api_key=os.getenv("GROQ_API_KEY")
+)
+
 
 MODEL = "openai/gpt-oss-120b"
 STT_MODEL = "whisper-large-v3-turbo"

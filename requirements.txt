@@ -1,1 +1,8 @@
-streamlit>=1.40
+streamlit
+groq
+python-dotenv
+pydantic
+fpdf2
+PyMuPDF
+pandas
+numpy
